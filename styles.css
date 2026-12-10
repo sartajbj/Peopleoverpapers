@@ -567,3 +567,49 @@ body{background:#fffdf9}
  }
  .map-submit-report span{font-size:20px}
 }
+
+
+/* Map-only visual refresh: refined teardrop report pins and numbered pin clusters. */
+#mapCanvas .community-pin{
+  width:28px;
+  height:28px;
+  border:3px solid #fff;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  box-shadow:0 3px 10px rgba(16,38,45,.34);
+}
+#mapCanvas .community-pin i{
+  left:8px;
+  top:8px;
+  width:6px;
+  height:6px;
+  background:rgba(255,255,255,.95);
+}
+#mapCanvas .report-marker-cluster{
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  background:transparent;
+  border-radius:0;
+}
+#mapCanvas .report-marker-cluster span{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border:3px solid #fff;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  background:#07545a;
+  color:#fff;
+  box-shadow:0 3px 11px rgba(16,38,45,.38);
+}
+#mapCanvas .report-marker-cluster span b{
+  display:block;
+  transform:rotate(45deg);
+  color:#fff;
+  font:800 12px/1 Manrope,sans-serif;
+}
+#mapCanvas .report-marker-cluster-medium span{background:#b96a28}
+#mapCanvas .report-marker-cluster-large span{background:#ad432f}
