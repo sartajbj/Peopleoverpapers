@@ -3,22 +3,10 @@
   const mapEl = $("mapCanvas");
   if (!mapEl || !window.L) return;
   const colors = {critical:"#c94d38",active:"#d99b16",observed:"#79a94c",support:"#286b9b"};
-  const labels = {critical:"Urgent concern",active:"Community update",observed:"Resource / support",support:"Other"};
-  const map = L.map(mapEl,{scrollWheelZoom:false,zoomSnap:0.5}).setView([39.2,-98.5],4.5);
+  const labels = {critical:"Urgent concern",active:"Active",observed:"Observed",support:"Other"};
+  const map = L.map(mapEl,{scrollWheelZoom:false,zoomSnap:0.5}).setView([37.5,-96.5],3);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
     maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  }).addTo(map);
-  // Official U.S. Census Bureau label overlay: county names appear as users zoom in,
-  // with incorporated-place names at closer city-level zooms. The overlay is transparent,
-  // so the existing OpenStreetMap basemap and report markers remain visible.
-  L.tileLayer.wms("https://tigerweb.geo.census.gov/arcgis/services/TIGERweb/tigerWMS_Current/MapServer/WMSServer",{
-    layers:"83,29",
-    format:"image/png",
-    transparent:true,
-    version:"1.3.0",
-    opacity:0.88,
-    zIndex:350,
-    attribution:'&copy; <a href="https://www.census.gov/">U.S. Census Bureau</a>'
   }).addTo(map);
   const layer = L.markerClusterGroup ? L.markerClusterGroup({
     showCoverageOnHover:false,
@@ -29,9 +17,10 @@
       const count=cluster.getChildCount();
       const size=count<10?"small":count<50?"medium":"large";
       return L.divIcon({
-        html:"<span>"+count+"</span>",
+        html:"<span><b>"+count+"</b></span>",
         className:"report-marker-cluster report-marker-cluster-"+size,
-        iconSize:L.point(42,42)
+        iconSize:L.point(46,46),
+        iconAnchor:L.point(23,43)
       });
     }
   }).addTo(map) : L.layerGroup().addTo(map);
@@ -45,7 +34,7 @@
     const chosen=visibleCategories();
     const shown=reports.filter(r=>chosen.includes(r.category));
     shown.forEach(r=>{
-      const marker=L.marker([r.lat,r.lng],{icon:L.divIcon({className:"community-pin-wrap",html:'<span class="community-pin '+(colors[r.category]?"":"") + escapeHtml(r.category)+'"><i></i></span>',iconSize:[28,36],iconAnchor:[14,34],popupAnchor:[0,-30]})});
+      const marker=L.marker([r.lat,r.lng],{icon:L.divIcon({className:"community-pin-wrap",html:'<span class="community-pin '+(colors[r.category]?"":"") + escapeHtml(r.category)+'"><i></i></span>',iconSize:[34,42],iconAnchor:[17,40],popupAnchor:[0,-36]})});
       marker.bindPopup('<strong>'+escapeHtml(labels[r.category]||"Community information")+'</strong><br>'+escapeHtml(r.city)+', '+escapeHtml(r.state)+'<br><small>'+escapeHtml(r.observed_date||"Date not supplied")+'</small><p>'+escapeHtml(r.description)+'</p><small>Approximate area · reviewed report</small>');
       marker.addTo(layer);
     });
@@ -148,7 +137,7 @@
     }
   });
   document.querySelectorAll(".filter-row input").forEach(x=>x.addEventListener("change",render));
-  $("resetMap").addEventListener("click",()=>{map.setView([39.2,-98.5],4.5);if(searchMarker){map.removeLayer(searchMarker);searchMarker=null;}$("mapSearch").value="";status("Showing the U.S. overview.");});
+  $("resetMap").addEventListener("click",()=>{map.setView([37.5,-96.5],3);if(searchMarker){map.removeLayer(searchMarker);searchMarker=null;}$("mapSearch").value="";status("Showing the U.S. overview.");});
   let searchMarker=null;
   async function searchPlace(){
     const q=$("mapSearch").value.trim();
